@@ -25,7 +25,6 @@ public class Collect {
         System.out.println("Goodbye!");
     }
 
-
     private static boolean chooseCollection() {
         System.out.println();
         System.out.println("===== MAIN MENU =====");
@@ -63,7 +62,7 @@ public class Collect {
         boolean inCollection = true;
         while (inCollection) {
             printMenu();
-            int choice = readInt("Choose an option: ", 0, 8);
+            int choice = readInt("Choose an option: ", 0, 9);
             System.out.println();
 
             if (choice == 1) {
@@ -81,7 +80,9 @@ public class Collect {
             } else if (choice == 7) {
                 filterByStatus();
             } else if (choice == 8) {
-               System.out.println(manager.buildReport());
+                System.out.println(manager.buildReport());
+            } else if (choice == 9) {
+                showTopRated();
             } else if (choice == 0) {
                 saveData();
                 inCollection = false;
@@ -98,11 +99,11 @@ public class Collect {
         System.out.println("4. Delete item");
         System.out.println("5. Search");
         System.out.println("6. Sort and view");
-        System.out.println("7. Show by status (Wishhlist/Owned/Completed");
+        System.out.println("7. Show by status (Wishlist/Owned/Completed)");
         System.out.println("8. Report");
+        System.out.println("9. Show top rated (8 or higher)");
         System.out.println("0. Back to main menu");
     }
-
 
     private static void addItem() {
         String title = readText("Title: ");
@@ -187,7 +188,7 @@ public class Collect {
             System.out.println("Cancelled, nothing was deleted.");
         }
     }
-    
+
     private static void searchItems() {
         String text = readText("Search for (title or " + extraWord() + "): ");
         ArrayList<Item> results = manager.search(text);
@@ -215,6 +216,11 @@ public class Collect {
         printList(manager.filterByStatus(status));
     }
 
+    private static void showTopRated() {
+        System.out.println("Items rated 8 or higher:");
+        printList(manager.filterByMinRating(8));
+    }
+
     private static void printList(ArrayList<Item> list) {
         if (list.isEmpty()) {
             System.out.println("(no items to show)");
@@ -235,7 +241,6 @@ public class Collect {
             return "platform";
         }
     }
-    
 
     private static void saveData() {
         try {
@@ -253,8 +258,6 @@ public class Collect {
             System.out.println("Could not load: " + e.getMessage());
         }
     }
-
-    
 
     private static String extraQuestion() {
         String type = manager.getCollectionType();

@@ -50,6 +50,7 @@ public class CollectionManager {
         }
         return null;
     }
+
     public String getSaveFile() {
         return collectionType.toLowerCase() + "s.txt";
     }
@@ -82,6 +83,7 @@ public class CollectionManager {
         reader.close();
         return items.size();
     }
+
     public boolean removeItem(int id) {
         Item item = findById(id);
         if (item == null) {
@@ -90,6 +92,7 @@ public class CollectionManager {
         items.remove(item);
         return true;
     }
+
     public ArrayList<Item> search(String text) {
         ArrayList<Item> results = new ArrayList<>();
         String lower = text.toLowerCase();
@@ -106,6 +109,16 @@ public class CollectionManager {
         ArrayList<Item> results = new ArrayList<>();
         for (Item item : items) {
             if (item.getStatus().equals(status)) {
+                results.add(item);
+            }
+        }
+        return results;
+    }
+
+    public ArrayList<Item> filterByMinRating(int min) {
+        ArrayList<Item> results = new ArrayList<>();
+        for (Item item : items) {
+            if (item.getRating() >= min) {
                 results.add(item);
             }
         }
@@ -135,7 +148,7 @@ public class CollectionManager {
             return a.getRating() < b.getRating();
         }
     }
-    
+
     public String buildReport() {
         if (items.isEmpty()) {
             return "The collection is empty, so there is nothing to report yet.";
