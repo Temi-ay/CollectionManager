@@ -1,21 +1,25 @@
 ## Collection Manager
-A java program to manage your collection. Games, Film, Books.
+A java program made in eclipse that allows you to manage your collections (film, books, game), you can add, delete, edit and search for collection
+
+## ScreenShot
+![Collection Manager Image]()
+
+## Try It
+[Download Release](https://github.com/Temi-ay/CollectionManager/releases/tag/v1.0)
 
 ## Features
-- **Three collections:** books, films and games, each with its own save file.
-- **Add, edit and delete** items. When editing, press Enter to keep the current value.
-- **Search** by title, or by author, director or platform 
-- **Sort** by title (A-Z), year (oldest first) or rating (highest first).
-- **Filter** by status: Wishlist, Owned or Completed.
-- **Top rated:** show only items rated 8 or higher.
-- **Report:** total items, how many are in each status, the average rating and the highest rated item.
-- **Automatic saving and loading:** no manual save needed.
-- **Input checking:** invalid numbers and empty answers are rejected with a message.
- 
- ## Collection Manager v1.0
+You can manage books, films and games
 
-A Java console program for managing a collection of books, films or games.
+You can view, add, delete and edit 
 
-__How to run:__ download CollectManager.zip, unzip it, and double-click CollectManager.exe.
+You can search for an item based on the status(wishlist, owned, completed)
 
-__Windows only.__ 
+It automatically saves
+
+You can search by Author(book)/Platform(game)/Director(Film)
+
+## How it works
+Item class is the parent class
+Book/Film/Game inherit for Item and only add extra which for book is the author, for Film director and platform for Game
+Collection Manager does the work of save, load, add, edit ... methods
+Main(Collect) shows the menu and accept and check user input
