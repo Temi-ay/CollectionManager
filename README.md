@@ -1,8 +1,8 @@
 ## Collection Manager
-A java program made in eclipse that allows you to manage your collections (film, books, game), you can add, delete, edit and search for collection
+A Java program made in eclipse that allows you to manage your collections (film, books, game), you can add, delete, edit and search for collection
 
 ## ScreenShot
-![Collection Manager Image]()
+![Collection Manager Image](Screenshot.png)
 
 ## Try It
 [Download Release](https://github.com/Temi-ay/CollectionManager/releases/tag/v1.0)
